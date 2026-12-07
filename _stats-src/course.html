@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Probability &amp; Statistics Practice</title>
+<style>
+  :root {
+    --bg: #132821;
+    --panel: #1a342b;
+    --panel-2: #21402f;
+    --text: #f1ede2;
+    --muted: #9db8ab;
+    --accent: #d6a75a;
+    --good: #8fd19e;
+    --bad: #e38b7a;
+    --line: color-mix(in srgb, var(--muted) 25%, transparent);
+    --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 4rem 1.5rem 4rem; }
+  @media (max-width: 480px) { main { padding: 2.5rem 1.1rem 3rem; } }
+  h1 { font-size: 1.7rem; font-weight: 500; margin: 0 0 0.4rem; letter-spacing: 0.01em; }
+  h2 { font-size: 1.3rem; font-weight: 500; margin: 2.2rem 0 0.8rem; }
+  h3 {
+    font-family: var(--sans); font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--muted); font-weight: 500; margin: 2rem 0 0.9rem;
+  }
+  p { margin: 0 0 1rem; }
+  a { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 2rem; }
+  .back {
+    display: inline-block; margin-bottom: 2rem; font-family: var(--sans); font-size: 0.85rem;
+    color: var(--muted); text-decoration: none; cursor: pointer; background: none; border: 0; padding: 0;
+  }
+  .back:hover { color: var(--accent); }
+  .stats { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0 0 2rem; font-family: var(--sans); }
+  .stat { background: var(--panel); border-radius: 8px; padding: 0.8rem 1rem; min-width: 120px; flex: 1; }
+  .stat b { display: block; font-size: 1.4rem; font-weight: 600; color: var(--text); }
+  .stat span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .btn {
+    font-family: var(--sans); font-size: 0.95rem; background: var(--accent); color: #1b1407;
+    border: 0; border-radius: 6px; padding: 0.6rem 1.1rem; cursor: pointer; font-weight: 600;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500; }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .topics { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .topics li { border-top: 1px solid var(--line); }
+  .topics li:last-child { border-bottom: 1px solid var(--line); }
+  .topics a {
+    display: flex; align-items: center; gap: 1rem; padding: 0.85rem 0.2rem; color: var(--text); text-decoration: none;
+  }
+  .topics a:hover { color: var(--accent); }
+  .topics .num { font-family: var(--sans); color: var(--muted); font-size: 0.8rem; width: 1.6rem; }
+  .topics .name { flex: 1; }
+  .topics .acc { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); text-align: right; min-width: 7rem; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .lesson p, .lesson li { font-size: 1.04rem; }
+  .lesson ul { padding-left: 1.2rem; }
+  .f {
+    background: var(--panel); border-left: 3px solid var(--accent); padding: 0.6rem 1rem; margin: 0 0 1rem;
+    font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 1.05rem; overflow-x: auto; white-space: nowrap;
+  }
+  .ex { background: var(--panel); border-radius: 8px; padding: 0.9rem 1.1rem; margin: 0 0 1rem; }
+  .ex b:first-child { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: block; margin-bottom: 0.3rem; }
+  .card { background: var(--panel); border-radius: 10px; padding: 1.3rem 1.3rem 1.1rem; margin: 0 0 1rem; }
+  .card .meta { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; display: flex; justify-content: space-between; }
+  .q { font-size: 1.08rem; margin-bottom: 1rem; }
+  .answer-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+  .answer-row input {
+    font-family: var(--sans); font-size: 1rem; padding: 0.55rem 0.7rem; border-radius: 6px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); width: 12rem; max-width: 100%;
+  }
+  .answer-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .choices { display: grid; gap: 0.5rem; margin-bottom: 0.8rem; }
+  .choice {
+    text-align: left; font-family: inherit; font-size: 1rem; background: var(--bg); color: var(--text);
+    border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem 0.8rem; cursor: pointer;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); }
+  .choice.right { border-color: var(--good); color: var(--good); }
+  .choice.wrong { border-color: var(--bad); color: var(--bad); }
+  .choice:disabled { cursor: default; }
+  .feedback { font-family: var(--sans); font-size: 0.95rem; margin-top: 0.8rem; min-height: 1.2rem; }
+  .feedback.good { color: var(--good); }
+  .feedback.bad { color: var(--bad); }
+  .sol { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 0.9rem; font-size: 0.98rem; }
+  .sol .f { font-size: 0.98rem; }
+  .hint { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem; }
+  .tw { overflow-x: auto; max-width: 100%; margin: 0 0 1rem; }
+  .tw table.data { margin: 0; }
+  table.data { border-collapse: collapse; font-family: var(--sans); font-size: 0.92rem; margin: 0 0 1rem; }
+  table.data th, table.data td { border: 1px solid var(--line); padding: 0.35rem 0.75rem; text-align: center; }
+  table.data th { color: var(--muted); font-weight: 500; }
+  .actions { display: flex; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap; }
+  .summary-list { list-style: none; padding: 0; margin: 0 0 1.5rem; font-family: var(--sans); font-size: 0.9rem; }
+  .summary-list li { padding: 0.35rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+  footer { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  footer button { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+  footer button:hover { color: var(--bad); }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- helpers ---------- */
+const R = {
+  int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+  pick: arr => arr[Math.floor(Math.random() * arr.length)],
+  shuffle: arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+};
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const frac = (n, d) => { const g = gcd(n, d) || 1; return d / g === 1 ? String(n / g) : `${n / g}/${d / g}`; };
+const nCr = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
+const nPr = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r *= (n - i); return r; };
+const fmt = (x, d = 4) => {
+  if (!isFinite(x)) return String(x);
+  const s = Number(x.toFixed(d)).toString();
+  return s === '-0' ? '0' : s;
+};
+const money = x => (x < 0 ? '−$' : '$') + fmt(Math.abs(x), 2);
+const sum = a => a.reduce((s, v) => s + v, 0);
+const mean = a => sum(a) / a.length;
+function erf(x) {
+  // Abramowitz & Stegun 7.1.26 (|error| < 1.5e-7)
+  const s = Math.sign(x); x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return s * y;
+}
+const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+const ZSTAR = { 90: 1.645, 95: 1.96, 99: 2.576 };
+const table = (head, rows) => `<div class="tw"><table class="data"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const F = s => `<div class="f">${s}</div>`;
+
+// Tolerances
+const TOL = {
+  def: { abs: 0.0006, rel: 0.01 },
+  exact: { abs: 1e-9, rel: 0 },
+  ztable: { abs: 0.006, rel: 0 },
+  z: { abs: 0.011, rel: 0 },
+  money: { abs: 0.011, rel: 0.001 },
+};
+
+// Multiple choice from a bank of concept questions
+const mc = bank => () => {
+  const item = R.pick(bank);
+  const order = R.shuffle(item.c.map((t, i) => ({ t, i })));
+  return { q: item.q, choices: order.map(o => o.t), answer: order.findIndex(o => o.i === 0), sol: item.why };
+};
+
+/* ---------- topics ---------- */
+const TOPICS = [];
+
+/* 1. Basic probability */
+TOPICS.push({
+  id: 'basics', title: 'Basic probability',
+  lesson: `
+<p>A <em>sample space</em> is the set of all possible outcomes; an <em>event</em> is a subset of it. When every outcome is equally likely, probability is just counting:</p>
+${F('P(A) = (number of outcomes in A) / (total number of outcomes)')}
+<p>Probabilities run from 0 (impossible) to 1 (certain). Write them as fractions, decimals, or percents; they are all the same number.</p>
+<ul>
+<li>Two dice have 6 × 6 = 36 equally likely ordered outcomes. Sum = 7 happens 6 ways, so P = 6/36 = 1/6.</li>
+<li>A standard deck: 52 cards, 4 suits of 13, 12 face cards (J, Q, K), 26 red.</li>
+</ul>
+<div class="ex"><b>Worked example</b>A bag holds 5 red, 3 blue, 2 green marbles. P(not blue) = (5 + 2)/10 = 0.7.</div>
+<p><strong>Trap:</strong> “equally likely” must really hold. Sums of two dice are <em>not</em> equally likely (2 is rarer than 7), which is why you count ordered pairs.</p>`,
+  gens: [
+    () => {
+      const s = R.int(2, 12), ways = 6 - Math.abs(s - 7);
+      const pairs = []; for (let a = 1; a <= 6; a++) { const b = s - a; if (b >= 1 && b <= 6) pairs.push(`(${a},${b})`); }
+      return { q: `Two fair six-sided dice are rolled. What is the probability that the sum is <b>${s}</b>?`, a: ways / 36,
+        sol: `Count ordered pairs that sum to ${s}: ${pairs.join(', ')}, which is ${ways} of 36.${F(`P = ${ways}/36 = ${frac(ways, 36)} ≈ ${fmt(ways / 36)}`)}` };
+    },
+    () => {
+      const r = R.int(2, 9), b = R.int(2, 9), g = R.int(1, 6), n = r + b + g;
+      const v = R.pick([
+        ['red', r, `${r} red`],
+        ['not blue', r + g, `${r} red + ${g} green = ${r + g}`],
+        ['red or green', r + g, `${r} red + ${g} green = ${r + g}`],
+        ['green', g, `${g} green`],
+        ['not red', b + g, `${b} blue + ${g} green = ${b + g}`],
+      ]);
+      return { q: `A bag holds ${r} red, ${b} blue, and ${g} green marbles. One marble is drawn at random. P(<b>${v[0]}</b>)?`, a: v[1] / n,
+        sol: `Favorable: ${v[2]}. Total: ${n}.${F(`P = ${v[1]}/${n} = ${frac(v[1], n)} ≈ ${fmt(v[1] / n)}`)}` };
+    },
+    () => {
+      const v = R.pick([['a heart', 13, '13 hearts'], ['a face card (J, Q, or K)', 12, '3 face cards × 4 suits = 12'], ['an ace', 4, '4 aces'],
+        ['a red card', 26, '26 red cards'], ['a red face card', 6, '3 face cards × 2 red suits = 6'], ['a card numbered 2 through 10', 36, '9 ranks × 4 suits = 36'],
+        ['a king or a heart', 16, '4 kings + 13 hearts − 1 king of hearts = 16']]);
+      return { q: `One card is drawn from a shuffled standard 52-card deck. What is the probability it is <b>${v[0]}</b>?`, a: v[1] / 52,
+        sol: `${v[2]}.${F(`P = ${v[1]}/52 = ${frac(v[1], 52)} ≈ ${fmt(v[1] / 52)}`)}` };
+    },
+  ],
+});
+
+/* 2. Rules: complement & addition */
+TOPICS.push({
+  id: 'rules', title: 'Complements and the addition rule',
+  lesson: `
+<p>The <strong>complement</strong> of A (“not A”) is everything outside A:</p>
+${F('P(not A) = 1 − P(A)')}
+<p>This is the go-to move for “at least one” questions: P(at least one) = 1 − P(none).</p>
+<p>The <strong>addition rule</strong> for “A or B” (either one or both):</p>
+${F('P(A or B) = P(A) + P(B) − P(A and B)')}
+<p>You subtract the overlap because it was counted twice. If A and B are <em>mutually exclusive</em> (cannot both happen), the overlap is 0 and you just add.</p>
+<div class="ex"><b>Worked example</b>Roll a die 4 times. P(at least one six) = 1 − (5/6)<sup>4</sup> = 1 − 0.482 = 0.518.</div>
+<div class="ex"><b>Worked example</b>40% own a dog, 30% own a cat, 10% own both. P(dog or cat) = 0.4 + 0.3 − 0.1 = 0.6. P(neither) = 1 − 0.6 = 0.4.</div>`,
+  gens: [
+    () => {
+      const ctx = R.pick([
+        { p: 1 / 6, ps: '1/6', d: n => `A fair die is rolled ${n} times. What is the probability of <b>at least one six</b>?`, miss: '5/6' },
+        { p: 0.3, ps: '0.3', d: n => `A salesperson closes 30% of calls, independently. Over ${n} calls, what is the probability of <b>at least one sale</b>?`, miss: '0.7' },
+        { p: 0.1, ps: '0.1', d: n => `Each of ${n} independent components fails with probability 0.1. What is the probability that <b>at least one fails</b>?`, miss: '0.9' },
+        { p: 0.5, ps: '1/2', d: n => `A fair coin is flipped ${n} times. What is the probability of <b>at least one head</b>?`, miss: '1/2' },
+      ]);
+      const n = R.int(2, 8), a = 1 - Math.pow(1 - ctx.p, n);
+      return { q: ctx.d(n), a, sol: `P(none) = (${ctx.miss})<sup>${n}</sup> = ${fmt(Math.pow(1 - ctx.p, n))}.${F(`P(at least one) = 1 − ${fmt(Math.pow(1 - ctx.p, n))} = ${fmt(a)}`)}` };
+    },
+    () => {
+      const pA = R.int(20, 60), pB = R.int(15, 50), pAB = R.int(3, Math.min(pA, pB) - 2);
+      if (pA + pB - pAB > 100) return TOPICS[1].gens[1]();
+      const ask = R.pick(['or', 'neither']);
+      const orP = (pA + pB - pAB) / 100;
+      const a = ask === 'or' ? orP : 1 - orP;
+      const q = `In a survey, ${pA}% of people read the newspaper, ${pB}% listen to a news podcast, and ${pAB}% do both. ` +
+        (ask === 'or' ? 'What is the probability a random person does <b>at least one</b> of these?' : 'What is the probability a random person does <b>neither</b>?');
+      return { q, a, sol: F(`P(paper or podcast) = ${pA / 100} + ${pB / 100} − ${pAB / 100} = ${fmt(orP)}`) + (ask === 'neither' ? F(`P(neither) = 1 − ${fmt(orP)} = ${fmt(a)}`) : '') };
+    },
+    () => {
+      const pA = R.int(10, 50), pB = R.int(10, 100 - pA - 5);
+      return { q: `A spinner lands on Red with probability ${pA / 100} and Blue with probability ${pB / 100} (it can't land on both). What is P(<b>Red or Blue</b>)?`, a: (pA + pB) / 100,
+        sol: `Red and Blue are mutually exclusive, so the overlap is 0.${F(`P = ${pA / 100} + ${pB / 100} = ${fmt((pA + pB) / 100)}`)}` };
+    },
+    mc([
+      { q: 'Events A and B are <b>mutually exclusive</b> and each has positive probability. Which is true?', c: ['They cannot be independent', 'They must be independent', 'P(A or B) = P(A)·P(B)', 'P(A and B) = P(A) + P(B)'],
+        why: 'If A happens, B definitely does not, so knowing A changes the probability of B. That is dependence. Mutually exclusive and independent are different ideas, and confusing them is a classic mistake.' },
+      { q: 'P(A) = 0.6 and P(B) = 0.7. What can you conclude?', c: ['A and B must overlap (P(A and B) ≥ 0.3)', 'A and B are mutually exclusive', 'A and B are independent', 'Nothing; this is impossible'],
+        why: 'P(A or B) ≤ 1, so 0.6 + 0.7 − P(A and B) ≤ 1, which forces P(A and B) ≥ 0.3.' },
+    ]),
+  ],
+});
+
+/* 3. Conditional probability & independence */
+TOPICS.push({
+  id: 'conditional', title: 'Conditional probability and independence',
+  lesson: `
+<p><strong>P(A | B)</strong> means “the probability of A, given that B happened.” Restrict your attention to B, then ask how much of it is also A:</p>
+${F('P(A | B) = P(A and B) / P(B)')}
+<p>Rearranged, this is the <strong>multiplication rule</strong>:</p>
+${F('P(A and B) = P(B) · P(A | B)')}
+<p>A and B are <strong>independent</strong> if knowing one tells you nothing about the other: P(A | B) = P(A). Then P(A and B) = P(A)·P(B).</p>
+<p><strong>Drawing without replacement</strong> makes draws dependent: after a red marble is removed, there are fewer reds and fewer marbles.</p>
+<div class="ex"><b>Worked example</b>A bag has 4 red and 6 blue. Draw two without replacement. P(both red) = 4/10 × 3/9 = 12/90 ≈ 0.133.</div>
+<p><strong>Trap:</strong> P(A | B) and P(B | A) are usually very different. P(cloudy | rain) is high; P(rain | cloudy) is not.</p>`,
+  gens: [
+    () => {
+      const a = R.int(15, 60), b = R.int(20, 90), c = R.int(10, 50), d = R.int(40, 200);
+      const v = R.pick([
+        { q: 'P(<b>Disease</b> | <b>Smoker</b>)', n: a, dn: a + b, s: `Among smokers (${a} + ${b} = ${a + b}), ${a} have the disease.` },
+        { q: 'P(<b>Smoker</b> | <b>Disease</b>)', n: a, dn: a + c, s: `Among those with the disease (${a} + ${c} = ${a + c}), ${a} are smokers.` },
+        { q: 'P(<b>Disease</b> | <b>Non-smoker</b>)', n: c, dn: c + d, s: `Among non-smokers (${c} + ${d} = ${c + d}), ${c} have the disease.` },
+        { q: 'P(<b>Smoker and Disease</b>)', n: a, dn: a + b + c + d, s: `${a} of all ${a + b + c + d} people are smokers with the disease.` },
+      ]);
+      return { q: `A study records:${table(['', 'Disease', 'No disease'], [['Smoker', a, b], ['Non-smoker', c, d]])}Find ${v.q}.`, a: v.n / v.dn,
+        sol: `${v.s}${F(`${v.n}/${v.dn} ≈ ${fmt(v.n / v.dn)}`)}` };
+    },
+    () => {
+      const r = R.int(3, 8), b = R.int(3, 8), n = r + b;
+      const ask = R.pick(['both red', 'both blue', 'one of each']);
+      let a, s;
+      if (ask === 'both red') { a = r * (r - 1) / (n * (n - 1)); s = `${r}/${n} × ${r - 1}/${n - 1}`; }
+      else if (ask === 'both blue') { a = b * (b - 1) / (n * (n - 1)); s = `${b}/${n} × ${b - 1}/${n - 1}`; }
+      else { a = 2 * r * b / (n * (n - 1)); s = `P(red then blue) + P(blue then red) = ${r}/${n}·${b}/${n - 1} + ${b}/${n}·${r}/${n - 1}`; }
+      return { q: `A box has ${r} red and ${b} blue balls. Two are drawn <b>without replacement</b>. P(<b>${ask}</b>)?`, a, sol: F(`${s} = ${fmt(a)}`) };
+    },
+    () => {
+      const pA = R.int(2, 9) / 10, pB = R.int(2, 9) / 10, indep = Math.random() < 0.5;
+      let pAB = indep ? pA * pB : Math.round((pA * pB + R.pick([-1, 1]) * R.int(4, 10) / 100) * 100) / 100;
+      if (pAB <= 0 || pAB > Math.min(pA, pB)) pAB = pA * pB;
+      const isInd = Math.abs(pAB - pA * pB) < 1e-9;
+      return { q: `P(A) = ${pA}, P(B) = ${pB}, and P(A and B) = ${fmt(pAB)}. Are A and B independent?`,
+        choices: ['Yes, independent', 'No, dependent'], answer: isInd ? 0 : 1,
+        sol: `Check whether P(A)·P(B) equals P(A and B): ${pA} × ${pB} = ${fmt(pA * pB)}, versus ${fmt(pAB)}. ${isInd ? 'They match, so independent.' : 'They differ, so dependent.'}` };
+    },
+    () => {
+      const pB = R.int(20, 70) / 100, pAB = R.int(5, Math.round(pB * 100) - 2) / 100;
+      return { q: `P(B) = ${pB} and P(A and B) = ${pAB}. Find P(<b>A | B</b>).`, a: pAB / pB, sol: F(`P(A | B) = ${pAB} / ${pB} = ${fmt(pAB / pB)}`) };
+    },
+  ],
+});
+
+/* 4. Bayes */
+TOPICS.push({
+  id: 'bayes', title: "Bayes' theorem",
+  lesson: `
+<p>Bayes’ theorem flips a conditional probability around. You know P(evidence | hypothesis) and want P(hypothesis | evidence):</p>
+${F('P(H | E) = P(E | H) · P(H) / P(E)')}
+<p>The denominator usually comes from the <strong>law of total probability</strong>:</p>
+${F('P(E) = P(E | H)·P(H) + P(E | not H)·P(not H)')}
+<p>The cleanest way to do these by hand is <strong>natural frequencies</strong>: imagine 10,000 people and count.</p>
+<div class="ex"><b>Worked example</b>1% of people have a disease. The test catches 90% of cases (sensitivity) and has a 5% false positive rate. Out of 10,000 people: 100 sick, 90 test positive; 9,900 healthy, 495 test positive. P(sick | positive) = 90 / (90 + 495) ≈ 0.154.</div>
+<p><strong>The lesson:</strong> when a condition is rare, most positives are false positives, even with a good test. Ignoring the base rate is called the <em>base rate fallacy</em>.</p>`,
+  gens: [
+    () => {
+      const p = R.pick([0.001, 0.005, 0.01, 0.02, 0.05, 0.1]), s = R.pick([0.8, 0.9, 0.95, 0.99]), f = R.pick([0.01, 0.02, 0.05, 0.1]);
+      const ask = Math.random() < 0.75 ? 'post' : 'pos';
+      const tp = p * s, fp = (1 - p) * f, a = ask === 'post' ? tp / (tp + fp) : tp + fp;
+      const N = 100000;
+      return { q: `A condition affects ${fmt(p * 100)}% of people. A test detects it ${fmt(s * 100)}% of the time when present, and gives a false positive ${fmt(f * 100)}% of the time when absent. ` +
+          (ask === 'post' ? 'If someone tests positive, what is the probability they <b>have the condition</b>?' : 'What fraction of all people <b>test positive</b>?'),
+        a, tol: { abs: 0.0006, rel: 0.02 },
+        sol: `Out of ${N.toLocaleString()} people: ${fmt(N * p)} have it and ${fmt(N * tp)} of them test positive; ${fmt(N * (1 - p))} don't, and ${fmt(N * fp)} of them test positive.` +
+          (ask === 'post' ? F(`P(has it | +) = ${fmt(N * tp)} / (${fmt(N * tp)} + ${fmt(N * fp)}) ≈ ${fmt(a)}`) : F(`P(+) = ${fmt(tp)} + ${fmt(fp)} = ${fmt(a)}`)) };
+    },
+    () => {
+      const sA = R.int(3, 7) * 10, dA = R.int(1, 6), dB = R.int(1, 6);
+      const pA = sA / 100, a = (pA * dA / 100) / (pA * dA / 100 + (1 - pA) * dB / 100);
+      return { q: `Factory A makes ${sA}% of a company’s parts and ${dA}% of its parts are defective. Factory B makes the rest, with ${dB}% defective. A random part is defective. What is the probability it came from <b>Factory A</b>?`,
+        a, tol: { abs: 0.0006, rel: 0.02 },
+        sol: `P(defective and A) = ${pA} × ${dA / 100} = ${fmt(pA * dA / 100)}. P(defective and B) = ${fmt(1 - pA)} × ${dB / 100} = ${fmt((1 - pA) * dB / 100)}.${F(`P(A | defective) = ${fmt(pA * dA / 100)} / (${fmt(pA * dA / 100)} + ${fmt((1 - pA) * dB / 100)}) ≈ ${fmt(a)}`)}` };
+    },
+    () => {
+      const pR = R.int(2, 6) / 10, late = R.int(3, 7) / 10, lateDry = R.int(1, 2) / 10;
+      const a = pR * late / (pR * late + (1 - pR) * lateDry);
+      return { q: `It rains on ${pR * 100}% of days. On rainy days, the bus is late with probability ${late}; on dry days, ${lateDry}. The bus was late today. What is P(<b>it rained</b>)?`,
+        a, tol: { abs: 0.0006, rel: 0.02 },
+        sol: F(`P(rain | late) = (${pR}·${late}) / (${pR}·${late} + ${fmt(1 - pR)}·${lateDry}) = ${fmt(pR * late)} / ${fmt(pR * late + (1 - pR) * lateDry)} ≈ ${fmt(a)}`) };
+    },
+  ],
+});
+
+/* 5. Counting */
+TOPICS.push({
+  id: 'counting', title: 'Counting: permutations and combinations',
+  lesson: `
+<p>The <strong>multiplication principle</strong>: if one choice has m options and a second has n, together there are m × n.</p>
+<p><strong>Permutations</strong> count ordered arrangements of k items chosen from n (order matters, no repeats):</p>
+${F('nPk = n! / (n − k)! = n × (n−1) × … × (n−k+1)')}
+<p><strong>Combinations</strong> count unordered selections (order doesn't matter):</p>
+${F('nCk = n! / (k! (n − k)!)')}
+<p>Ask yourself: would swapping two chosen items give a different result? President/VP/Treasurer: yes, permutation. A 3-person committee: no, combination.</p>
+<div class="ex"><b>Worked example</b>From 10 people: officers (P, VP, T) = 10 × 9 × 8 = 720. Committee of 3 = 720 / 3! = 120.</div>
+<p>Combinations power many probability problems. A 5-card hand with exactly 2 hearts: C(13,2)·C(39,3) / C(52,5).</p>`,
+  gens: [
+    () => {
+      const v = R.pick([
+        () => { const n = R.int(6, 15); return { q: `From ${n} club members, how many ways can a <b>president, vice president, and treasurer</b> be chosen (different people)?`, a: nPr(n, 3), sol: F(`${n} × ${n - 1} × ${n - 2} = ${nPr(n, 3)}`) }; },
+        () => { const n = R.int(5, 9), k = R.int(2, Math.min(4, n)); return { q: `How many ways can ${k} of ${n} different books be <b>arranged in order</b> on a shelf?`, a: nPr(n, k), sol: F(`${n}P${k} = ${Array.from({ length: k }, (_, i) => n - i).join(' × ')} = ${nPr(n, k)}`) }; },
+        () => { const k = R.int(3, 4); return { q: `How many ${k}-letter codes can be made from the 26 letters if <b>no letter repeats</b>?`, a: nPr(26, k), sol: F(`26P${k} = ${Array.from({ length: k }, (_, i) => 26 - i).join(' × ')} = ${nPr(26, k).toLocaleString()}`) }; },
+        () => { const s = R.int(3, 6), p = R.int(2, 5), d = R.int(2, 4); return { q: `A restaurant offers ${s} starters, ${p} mains, and ${d} desserts. How many different <b>three-course meals</b> (one of each) are possible?`, a: s * p * d, sol: F(`${s} × ${p} × ${d} = ${s * p * d}`) }; },
+      ])();
+      return { ...v, tol: TOL.exact };
+    },
+    () => {
+      const n = R.int(6, 20), k = R.int(2, Math.min(5, n - 1));
+      return { q: `How many different <b>${k}-person committees</b> can be formed from ${n} people?`, a: nCr(n, k), tol: TOL.exact,
+        sol: F(`C(${n}, ${k}) = ${n}! / (${k}! · ${n - k}!) = ${nCr(n, k).toLocaleString()}`) };
+    },
+    () => {
+      const r = R.int(4, 8), b = R.int(4, 8), m = R.int(3, 4), j = R.int(1, m - 1);
+      const a = nCr(r, j) * nCr(b, m - j) / nCr(r + b, m);
+      return { q: `A jar has ${r} red and ${b} blue chips. You grab ${m} at random. What is the probability of <b>exactly ${j} red</b>?`, a,
+        sol: F(`C(${r},${j})·C(${b},${m - j}) / C(${r + b},${m}) = ${nCr(r, j)}·${nCr(b, m - j)} / ${nCr(r + b, m)} ≈ ${fmt(a)}`) };
+    },
+    () => {
+      const n = R.int(4, 7);
+      return { q: `${n} friends line up for a photo. In how many orders can they stand?`, a: nPr(n, n), tol: TOL.exact,
+        sol: F(`${n}! = ${Array.from({ length: n }, (_, i) => n - i).join(' × ')} = ${nPr(n, n)}`) };
+    },
+  ],
+});
+
+/* 6. Expected value */
+TOPICS.push({
+  id: 'ev', title: 'Random variables and expected value',
+  lesson: `
+<p>A <strong>random variable</strong> X assigns a number to each outcome (winnings, count of heads, wait time). Its <strong>distribution</strong> lists values and their probabilities, which must sum to 1.</p>
+<p>The <strong>expected value</strong> (mean) is the probability-weighted average, the long-run average over many repetitions:</p>
+${F('E[X] = Σ x · P(X = x)')}
+<p><strong>Linearity</strong> makes life easy:</p>
+${F('E[aX + b] = a·E[X] + b    and    E[X + Y] = E[X] + E[Y]')}
+<p>The second one holds even if X and Y are dependent.</p>
+<div class="ex"><b>Worked example</b>A game costs $2. Roll a die: a six pays $9, anything else pays nothing. Net expected value = (1/6)(9) − 2 = −$0.50 per play. You lose 50¢ a game on average.</div>
+<p>Expected value need not be a possible outcome: the expected value of one die roll is 3.5.</p>`,
+  gens: [
+    () => {
+      const k = R.pick([2, 4, 5, 6, 10]), W = R.int(3, 20) * (k >= 6 ? 2 : 1), c = R.int(1, 6);
+      const ctx = { 2: 'a coin lands heads', 4: 'you draw a heart from a deck', 5: 'a spinner with 5 equal sections lands on gold', 6: 'a die shows six', 10: 'a 10-sided die shows 1' }[k];
+      const a = W / k - c;
+      return { q: `A game costs $${c} to play. If ${ctx} (probability 1/${k}), you win $${W}; otherwise you win nothing. What is your <b>expected net gain</b> per game, in dollars?`,
+        a, tol: TOL.money, sol: F(`E[net] = (1/${k})(${W}) − ${c} = ${fmt(W / k)} − ${c} = ${money(a)}`) + `<p>${a < 0 ? 'Negative: the game favors the house.' : a > 0 ? 'Positive: the game favors the player.' : 'Zero: a fair game.'}</p>` };
+    },
+    () => {
+      const xs = R.shuffle([0, 1, 2, 3, 4, 5, 10]).slice(0, R.int(3, 4)).sort((a, b) => a - b);
+      let ps = xs.map(() => R.int(1, 5)); const t = sum(ps);
+      // scale to tenths summing to 1
+      let tenths = ps.map(p => Math.max(1, Math.round(p / t * 10))); let diff = 10 - sum(tenths);
+      while (diff !== 0) { const i = R.int(0, tenths.length - 1); if (diff > 0) { tenths[i]++; diff--; } else if (tenths[i] > 1) { tenths[i]--; diff++; } }
+      ps = tenths.map(x => x / 10);
+      const a = sum(xs.map((x, i) => x * ps[i]));
+      return { q: `X has this distribution. Find <b>E[X]</b>.${table(['x', ...xs], [['P(X = x)', ...ps]])}`, a,
+        sol: F(`E[X] = ${xs.map((x, i) => `${x}(${ps[i]})`).join(' + ')} = ${fmt(a)}`) };
+    },
+    () => {
+      const mu = R.int(2, 20), aC = R.pick([2, 3, 5, -1, -2, 0.5]), b = R.int(-10, 10);
+      const val = aC * mu + b;
+      return { q: `E[X] = ${mu}. Find <b>E[${aC}X ${b < 0 ? '−' : '+'} ${Math.abs(b)}]</b>.`, a: val,
+        sol: F(`E[aX + b] = a·E[X] + b = ${aC}(${mu}) ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${fmt(val)}`) };
+    },
+    () => {
+      const n = R.int(10, 60), sides = R.pick([4, 6, 8, 20]);
+      const e = (sides + 1) / 2;
+      return { q: `You roll a fair ${sides}-sided die (faces 1 to ${sides}) <b>${n} times</b> and add up the results. What is the expected total?`, a: n * e,
+        sol: `One roll: E = (1 + ${sides})/2 = ${e}. By linearity:${F(`E[total] = ${n} × ${e} = ${fmt(n * e)}`)}` };
+    },
+  ],
+});
+
+/* 7. Variance */
+TOPICS.push({
+  id: 'variance', title: 'Variance and standard deviation',
+  lesson: `
+<p>Variance measures spread: the expected squared distance from the mean. Standard deviation (SD) is its square root, in the original units.</p>
+${F('Var(X) = E[(X − μ)²] = E[X²] − (E[X])²        SD(X) = √Var(X)')}
+<p>Rules for transformations:</p>
+${F('Var(aX + b) = a²·Var(X)        SD(aX + b) = |a|·SD(X)')}
+<p>Adding a constant shifts but doesn't spread. For <strong>independent</strong> X and Y, <em>variances</em> add (never SDs), and that holds for differences too:</p>
+${F('Var(X + Y) = Var(X − Y) = Var(X) + Var(Y)')}
+<div class="ex"><b>Worked example</b>Two independent tasks take times with SDs 3 and 4 minutes. SD of total time = √(9 + 16) = 5 minutes, not 7.</div>`,
+  gens: [
+    () => {
+      const xs = R.shuffle([0, 1, 2, 3, 4, 5]).slice(0, 3).sort((a, b) => a - b);
+      const tenthsSets = [[2, 5, 3], [3, 4, 3], [1, 6, 3], [5, 3, 2], [2, 3, 5], [4, 4, 2], [1, 2, 7]];
+      const ps = R.pick(tenthsSets).map(x => x / 10);
+      const m = sum(xs.map((x, i) => x * ps[i])), m2 = sum(xs.map((x, i) => x * x * ps[i])), v = m2 - m * m;
+      const askSD = Math.random() < 0.5;
+      return { q: `X has this distribution. Find <b>${askSD ? 'SD(X)' : 'Var(X)'}</b>.${table(['x', ...xs], [['P(X = x)', ...ps]])}`, a: askSD ? Math.sqrt(v) : v,
+        sol: `E[X] = ${fmt(m)}. E[X²] = ${xs.map((x, i) => `${x * x}(${ps[i]})`).join(' + ')} = ${fmt(m2)}.${F(`Var(X) = ${fmt(m2)} − ${fmt(m)}² = ${fmt(v)}`)}${askSD ? F(`SD = √${fmt(v)} = ${fmt(Math.sqrt(v))}`) : ''}` };
+    },
+    () => {
+      const sd = R.int(2, 12), a = R.pick([2, 3, -2, 0.5, -3, 4]), b = R.int(-20, 20), askVar = Math.random() < 0.4;
+      const ans = askVar ? a * a * sd * sd : Math.abs(a) * sd;
+      return { q: `SD(X) = ${sd}. Find <b>${askVar ? 'Var' : 'SD'}(${a}X ${b < 0 ? '−' : '+'} ${Math.abs(b)})</b>.`, a: ans,
+        sol: `The constant ${b} shifts the distribution but doesn't change spread.${askVar ? F(`Var = a²·Var(X) = ${a * a} × ${sd * sd} = ${fmt(ans)}`) : F(`SD = |a|·SD(X) = ${Math.abs(a)} × ${sd} = ${fmt(ans)}`)}` };
+    },
+    () => {
+      const sx = R.int(2, 12), sy = R.int(2, 12), op = R.pick(['+', '−']);
+      const a = Math.sqrt(sx * sx + sy * sy);
+      return { q: `X and Y are independent with SD(X) = ${sx} and SD(Y) = ${sy}. Find <b>SD(X ${op} Y)</b>.`, a,
+        sol: `Variances add for independent variables${op === '−' ? ', even for a difference' : ''}.${F(`SD = √(${sx}² + ${sy}²) = √${sx * sx + sy * sy} ≈ ${fmt(a)}`)}` };
+    },
+    () => {
+      const n = R.pick([4, 9, 16, 25, 36]), sd = R.int(2, 10);
+      return { q: `Each of ${n} independent measurements has SD ${sd}. What is the <b>SD of their sum</b>?`, a: Math.sqrt(n) * sd,
+        sol: F(`Var(sum) = ${n} × ${sd}² = ${n * sd * sd}, so SD = √${n * sd * sd} = ${fmt(Math.sqrt(n) * sd)}`) + '<p>Spread grows with √n, not n. That is why averages are more stable than single measurements.</p>' };
+    },
+  ],
+});
+
+/* 8. Binomial */
+TOPICS.push({
+  id: 'binomial', title: 'The binomial distribution',
+  lesson: `
+<p>X counts successes in n trials when trials are <strong>independent</strong>, each has the <strong>same success probability p</strong>, and the number of trials n is <strong>fixed</strong>. Then X ~ Binomial(n, p):</p>
+${F('P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ')}
+<p>C(n, k) counts the arrangements of which trials are successes; pᵏ(1−p)ⁿ⁻ᵏ is the probability of any one such arrangement.</p>
+${F('Mean = np        SD = √(np(1 − p))')}
+<div class="ex"><b>Worked example</b>A free-throw shooter makes 70%. In 5 shots, P(exactly 4) = C(5,4)(0.7)⁴(0.3) = 5 × 0.2401 × 0.3 ≈ 0.360. Expected makes = 3.5; SD = √(5·0.7·0.3) ≈ 1.02.</div>
+<p>For “at least” or “at most,” add up the individual P(X = k), or use the complement.</p>`,
+  gens: [
+    () => {
+      const n = R.int(4, 10), p = R.pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]), k = R.int(0, n);
+      const a = nCr(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+      return { q: `X ~ Binomial(n = ${n}, p = ${p}). Find <b>P(X = ${k})</b>.`, a, tol: { abs: 0.0006, rel: 0.02 },
+        sol: F(`C(${n},${k}) · ${p}<sup>${k}</sup> · ${fmt(1 - p)}<sup>${n - k}</sup> = ${nCr(n, k)} × ${fmt(Math.pow(p, k), 6)} × ${fmt(Math.pow(1 - p, n - k), 6)} ≈ ${fmt(a)}`) };
+    },
+    () => {
+      const n = R.pick([20, 25, 40, 50, 80, 100, 200]), p = R.pick([0.1, 0.2, 0.25, 0.4, 0.5, 0.6, 0.75]), askSD = Math.random() < 0.5;
+      const ctxs = [`A multiple-choice test has ${n} questions; a guesser gets each right with probability ${p}.`, `${n} seeds are planted; each sprouts independently with probability ${p}.`, `A website shows an ad to ${n} visitors; each clicks with probability ${p}.`];
+      const a = askSD ? Math.sqrt(n * p * (1 - p)) : n * p;
+      return { q: `${R.pick(ctxs)} What is the <b>${askSD ? 'standard deviation' : 'expected number'}</b> of successes?`, a,
+        sol: askSD ? F(`SD = √(np(1 − p)) = √(${n} × ${p} × ${fmt(1 - p)}) = √${fmt(n * p * (1 - p))} ≈ ${fmt(a)}`) : F(`Mean = np = ${n} × ${p} = ${fmt(a)}`) };
+    },
+    () => {
+      const n = R.int(4, 12), p = R.pick([0.05, 0.1, 0.2, 0.3]), ask = R.pick(['at least one', 'at most one']);
+      const p0 = Math.pow(1 - p, n), p1 = n * p * Math.pow(1 - p, n - 1);
+      const a = ask === 'at least one' ? 1 - p0 : p0 + p1;
+      return { q: `Each of ${n} independent items is defective with probability ${p}. What is P(<b>${ask}</b> defective)?`, a, tol: { abs: 0.0006, rel: 0.02 },
+        sol: `P(0) = ${fmt(1 - p)}<sup>${n}</sup> ≈ ${fmt(p0)}.` + (ask === 'at least one' ? F(`P(X ≥ 1) = 1 − ${fmt(p0)} = ${fmt(a)}`) : ` P(1) = ${n} × ${p} × ${fmt(1 - p)}<sup>${n - 1}</sup> ≈ ${fmt(p1)}.${F(`P(X ≤ 1) = ${fmt(p0)} + ${fmt(p1)} = ${fmt(a)}`)}`) };
+    },
+    mc([
+      { q: 'Which situation is <b>not</b> well modeled as binomial?', c: ['Drawing 5 cards from a deck without replacement and counting hearts', 'Flipping a coin 10 times and counting heads', 'Counting how many of 20 independent patients respond to a drug with 60% response rate', 'Rolling a die 12 times and counting sixes'],
+        why: 'Without replacement, the probability of a heart changes after each draw, so trials are not independent with a constant p. (That is the hypergeometric distribution.)' },
+      { q: 'For a Binomial(n, p), which change <b>increases the SD</b> the most?', c: ['Moving p from 0.1 toward 0.5', 'Moving p from 0.5 toward 0.9', 'Halving n', 'None: SD depends only on n'],
+        why: 'SD = √(np(1−p)), and p(1−p) is largest at p = 0.5.' },
+    ]),
+  ],
+});
+
+/* 9. Descriptive statistics */
+TOPICS.push({
+  id: 'descriptive', title: 'Describing data',
+  lesson: `
+<p><strong>Center:</strong> the <em>mean</em> is the sum divided by the count. The <em>median</em> is the middle value of the sorted data (average the two middle values when the count is even). The <em>mode</em> is the most common value.</p>
+<p>The mean is pulled by outliers; the median isn't. A right-skewed distribution (like incomes) has mean > median.</p>
+<p><strong>Spread:</strong> range = max − min. The <em>sample standard deviation</em> divides by n − 1:</p>
+${F('s = √( Σ (xᵢ − x̄)² / (n − 1) )')}
+<p>The n − 1 corrects for the fact that a sample's points sit closer to their own mean than to the true population mean.</p>
+<div class="ex"><b>Worked example</b>Data 2, 4, 4, 5, 10. Mean = 25/5 = 5. Median = 4. Deviations −3, −1, −1, 0, 5; squared sum = 36; s = √(36/4) = 3.</div>`,
+  gens: [
+    () => {
+      const n = R.int(5, 9), xs = Array.from({ length: n }, () => R.int(1, 40));
+      return { q: `Find the <b>mean</b> of: ${xs.join(', ')}`, a: mean(xs), sol: F(`(${xs.join(' + ')}) / ${n} = ${sum(xs)} / ${n} ≈ ${fmt(mean(xs))}`) };
+    },
+    () => {
+      const n = R.int(5, 10), xs = Array.from({ length: n }, () => R.int(1, 60)), s = xs.slice().sort((a, b) => a - b);
+      const med = n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+      return { q: `Find the <b>median</b> of: ${xs.join(', ')}`, a: med,
+        sol: `Sorted: ${s.join(', ')}. ${n % 2 ? `With ${n} values, the middle is position ${(n + 1) / 2}.` : `With ${n} values, average positions ${n / 2} and ${n / 2 + 1}: (${s[n / 2 - 1]} + ${s[n / 2]})/2.`}${F(`Median = ${fmt(med)}`)}` };
+    },
+    () => {
+      let xs, m;
+      do { xs = Array.from({ length: 5 }, () => R.int(1, 20)); m = mean(xs); } while (!Number.isInteger(m));
+      const ss = sum(xs.map(x => (x - m) ** 2)), s = Math.sqrt(ss / 4);
+      return { q: `Find the <b>sample standard deviation</b> of: ${xs.join(', ')}`, a: s, tol: { abs: 0.006, rel: 0.005 },
+        sol: `Mean = ${m}. Squared deviations: ${xs.map(x => (x - m) ** 2).join(', ')} (sum ${ss}).${F(`s = √(${ss} / 4) = √${fmt(ss / 4)} ≈ ${fmt(s)}`)}` };
+    },
+    () => {
+      const n = R.int(4, 20), m = R.int(50, 90), v = R.int(20, 100);
+      const a = (n * m + v) / (n + 1);
+      return { q: `The mean of ${n} test scores is ${m}. A new score of ${v} is added. What is the <b>new mean</b>?`, a,
+        sol: `Old total = ${n} × ${m} = ${n * m}.${F(`New mean = (${n * m} + ${v}) / ${n + 1} ≈ ${fmt(a)}`)}` };
+    },
+    mc([
+      { q: 'House prices in a town are strongly <b>right-skewed</b>. Which is most likely?', c: ['Mean > median', 'Mean < median', 'Mean = median', 'Median > maximum'],
+        why: 'A long right tail (a few very expensive houses) pulls the mean up but barely moves the median.' },
+      { q: 'You add a huge outlier to a data set. Which statistic changes <b>least</b>?', c: ['Median', 'Mean', 'Standard deviation', 'Range'],
+        why: 'The median depends only on the middle position, so one extreme value shifts it by at most one position.' },
+    ]),
+  ],
+});
+
+/* 10. Normal distribution */
+TOPICS.push({
+  id: 'normal', title: 'The normal distribution and z-scores',
+  lesson: `
+<p>The normal distribution N(μ, σ) is the symmetric bell curve. A <strong>z-score</strong> says how many SDs a value is from the mean:</p>
+${F('z = (x − μ) / σ')}
+<p>Any normal probability becomes a standard normal probability: P(X &lt; x) = Φ(z), where Φ is the standard normal CDF (a z-table, or NORM.S.DIST in a spreadsheet).</p>
+<p><strong>The 68–95–99.7 rule</strong>: about 68% of values fall within 1σ of the mean, 95% within 2σ, 99.7% within 3σ.</p>
+<p>Useful Φ values to memorize:</p>
+${table(['z', '0', '0.5', '1', '1.28', '1.645', '1.96', '2', '2.33', '3'], [['Φ(z)', '0.5', '0.691', '0.841', '0.900', '0.950', '0.975', '0.977', '0.990', '0.9987']])}
+<p>Use symmetry: Φ(−z) = 1 − Φ(z), and P(X > x) = 1 − Φ(z).</p>
+<div class="ex"><b>Worked example</b>Heights ~ N(170, 8) cm. P(height > 186) has z = 16/8 = 2, so P = 1 − 0.977 = 0.023.</div>
+<p>For these exercises, any answer within 0.005 of the exact value is accepted, so table lookups are fine.</p>`,
+  gens: [
+    () => {
+      const mu = R.int(50, 120), sd = R.int(4, 20), z = R.pick([-2.5, -2, -1.5, -1.25, -1, -0.5, 0.5, 0.75, 1, 1.5, 2, 2.25, 3]), x = mu + z * sd;
+      return { q: `X ~ N(μ = ${mu}, σ = ${sd}). What is the <b>z-score</b> of x = ${fmt(x)}?`, a: z, tol: TOL.z, sol: F(`z = (${fmt(x)} − ${mu}) / ${sd} = ${fmt(z)}`) };
+    },
+    () => {
+      const ctx = R.pick([{ d: 'Exam scores', mu: 70, sd: 10, u: '' }, { d: 'Adult heights', mu: 170, sd: 8, u: ' cm' }, { d: 'Commute times', mu: 32, sd: 6, u: ' min' }, { d: 'Package weights', mu: 500, sd: 12, u: ' g' }]);
+      const z = Math.round((Math.random() * 5 - 2.5) * 4) / 4 || 0.75, x = ctx.mu + z * ctx.sd, gt = Math.random() < 0.5;
+      const a = gt ? 1 - Phi(z) : Phi(z);
+      return { q: `${ctx.d} are normal with mean ${ctx.mu}${ctx.u} and SD ${ctx.sd}${ctx.u}. What proportion is <b>${gt ? 'greater' : 'less'} than ${fmt(x)}${ctx.u}</b>?`, a, tol: TOL.ztable,
+        sol: `z = (${fmt(x)} − ${ctx.mu}) / ${ctx.sd} = ${fmt(z)}. Φ(${fmt(z)}) ≈ ${fmt(Phi(z))}.${gt ? F(`P(X > ${fmt(x)}) = 1 − ${fmt(Phi(z))} ≈ ${fmt(a)}`) : F(`P(X < ${fmt(x)}) ≈ ${fmt(a)}`)}` };
+    },
+    () => {
+      const mu = R.int(40, 100), sd = R.int(3, 15);
+      const k1 = R.pick([1, 2, 3]), k2 = R.pick([1, 2, 3]);
+      const a = Phi(k2) - Phi(-k1);
+      const rule = { 1: 0.34, 2: 0.475, 3: 0.4985 };
+      return { q: `X ~ N(${mu}, ${sd}). Using the 68–95–99.7 rule (or a table), estimate <b>P(${mu - k1 * sd} &lt; X &lt; ${mu + k2 * sd})</b>.`, a, tol: { abs: 0.01, rel: 0 },
+        sol: `That's from ${k1}σ below to ${k2}σ above the mean. Half of each symmetric band: within 1σ is 68% → 34% each side; within 2σ is 95% → 47.5%; within 3σ is 99.7% → 49.85%.${F(`${rule[k1]} + ${rule[k2]} = ${fmt(rule[k1] + rule[k2])}   (exact: ${fmt(a)})`)}` };
+    },
+    () => {
+      const mu = R.int(60, 500), sd = R.int(5, 40);
+      const pc = R.pick([[90, 1.2816], [95, 1.6449], [97.5, 1.96], [99, 2.3263], [84, 0.9945], [10, -1.2816], [5, -1.6449]]);
+      const a = mu + pc[1] * sd;
+      return { q: `X ~ N(${mu}, ${sd}). What value of X marks the <b>${pc[0]}th percentile</b>?`, a, tol: { abs: 0.02 * sd, rel: 0 },
+        sol: `The z for the ${pc[0]}th percentile is about ${fmt(pc[1], 3)}.${F(`x = μ + zσ = ${mu} + (${fmt(pc[1], 3)})(${sd}) ≈ ${fmt(a, 2)}`)}` };
+    },
+  ],
+});
+
+/* 11. Sampling distributions & CLT */
+TOPICS.push({
+  id: 'clt', title: 'Sampling distributions and the CLT',
+  lesson: `
+<p>A statistic (like the sample mean x̄) varies from sample to sample. Its distribution is the <strong>sampling distribution</strong>.</p>
+${F('E[x̄] = μ        SD(x̄) = σ / √n   (the standard error)')}
+<p><strong>Central Limit Theorem:</strong> for large enough n (rule of thumb n ≥ 30), x̄ is approximately normal <em>whatever</em> the shape of the population. That is why the normal distribution shows up everywhere in inference.</p>
+<p>For a sample proportion p̂ from a population with proportion p:</p>
+${F('SE(p̂) = √( p(1 − p) / n )')}
+<div class="ex"><b>Worked example</b>Bags weigh μ = 500 g, σ = 20 g. For samples of 25 bags, SE = 20/5 = 4 g. P(x̄ &lt; 492) has z = −8/4 = −2, so P ≈ 0.023. A single bag under 492 g is common (z = −0.4); a sample average that low is rare.</div>
+<p>Quadrupling n halves the standard error. Precision gets expensive.</p>`,
+  gens: [
+    () => {
+      const sd = R.int(4, 40), n = R.pick([4, 9, 16, 25, 36, 49, 64, 100, 30, 50]);
+      return { q: `A population has σ = ${sd}. What is the <b>standard error of x̄</b> for samples of size n = ${n}?`, a: sd / Math.sqrt(n), sol: F(`SE = ${sd} / √${n} ≈ ${fmt(sd / Math.sqrt(n))}`) };
+    },
+    () => {
+      const mu = R.int(50, 500), sd = R.int(5, 40), n = R.pick([16, 25, 36, 49, 64, 100]), se = sd / Math.sqrt(n);
+      const z = R.pick([-2.5, -2, -1.5, -1, 1, 1.25, 1.5, 2, 2.5]), xb = mu + z * se, gt = Math.random() < 0.5;
+      const a = gt ? 1 - Phi(z) : Phi(z);
+      return { q: `A population has mean ${mu} and SD ${sd}. For a random sample of ${n}, what is P(<b>x̄ ${gt ? '&gt;' : '&lt;'} ${fmt(xb, 2)}</b>)?`, a, tol: TOL.ztable,
+        sol: `SE = ${sd}/√${n} = ${fmt(se)}. z = (${fmt(xb, 2)} − ${mu}) / ${fmt(se)} = ${fmt(z)}.${F(`P ≈ ${gt ? `1 − Φ(${fmt(z)})` : `Φ(${fmt(z)})`} = ${fmt(a)}`)}` };
+    },
+    () => {
+      const p = R.pick([0.1, 0.2, 0.3, 0.4, 0.5, 0.6]), n = R.pick([100, 200, 400, 500, 1000]);
+      const a = Math.sqrt(p * (1 - p) / n);
+      return { q: `In a population, ${p * 100}% support a policy. For random samples of ${n}, what is the <b>standard error of p̂</b>?`, a, tol: { abs: 0.0003, rel: 0.02 },
+        sol: F(`SE = √(${p} × ${fmt(1 - p)} / ${n}) ≈ ${fmt(a)}`) };
+    },
+    mc([
+      { q: 'What does the Central Limit Theorem say?', c: ['For large n, the sampling distribution of x̄ is approximately normal, even if the population is not', 'For large n, the population becomes normal', 'For large n, the sample data look normal', 'For large n, x̄ equals μ exactly'],
+        why: 'The CLT is about the distribution of the sample mean across many samples, not about the population or any single sample.' },
+      { q: 'To cut the standard error of x̄ <b>in half</b>, the sample size must be…', c: ['Multiplied by 4', 'Multiplied by 2', 'Multiplied by √2', 'Halved'],
+        why: 'SE = σ/√n. Doubling √n (to halve SE) requires multiplying n by 4.' },
+    ]),
+  ],
+});
+
+/* 12. Confidence intervals */
+TOPICS.push({
+  id: 'ci', title: 'Confidence intervals',
+  lesson: `
+<p>A confidence interval is an estimate ± a margin of error:</p>
+${F('estimate ± z* × SE')}
+${table(['Confidence', '90%', '95%', '99%'], [['z*', '1.645', '1.96', '2.576']])}
+<p>For a mean with known σ: x̄ ± z*·σ/√n. For a proportion: p̂ ± z*·√(p̂(1 − p̂)/n).</p>
+<p>To get a margin of error E for a mean, solve for n and <strong>round up</strong>:</p>
+${F('n = (z* · σ / E)²')}
+<p><strong>Interpretation:</strong> “95% confident” means the <em>method</em> captures the true value in 95% of repeated samples. It does not mean there's a 95% probability that μ is in this particular interval; μ is fixed, and the interval either contains it or doesn't.</p>
+<div class="ex"><b>Worked example</b>n = 400 voters, p̂ = 0.52. SE = √(0.52·0.48/400) ≈ 0.025. 95% CI: 0.52 ± 1.96(0.025) = 0.52 ± 0.049, so (0.471, 0.569). The race is too close to call.</div>`,
+  gens: [
+    () => {
+      const c = R.pick([90, 95, 99]), sd = R.int(5, 30), n = R.pick([25, 36, 49, 64, 100, 144]);
+      const a = ZSTAR[c] * sd / Math.sqrt(n);
+      return { q: `σ = ${sd}, n = ${n}. What is the <b>margin of error</b> for a ${c}% confidence interval for μ?`, a, tol: { abs: 0.006, rel: 0.01 },
+        sol: F(`ME = ${ZSTAR[c]} × ${sd} / √${n} = ${ZSTAR[c]} × ${fmt(sd / Math.sqrt(n))} ≈ ${fmt(a)}`) };
+    },
+    () => {
+      const c = R.pick([90, 95, 99]), sd = R.int(5, 25), n = R.pick([25, 36, 64, 100]), xb = R.int(40, 200), lower = Math.random() < 0.5;
+      const me = ZSTAR[c] * sd / Math.sqrt(n), a = lower ? xb - me : xb + me;
+      return { q: `A sample of ${n} gives x̄ = ${xb}; σ = ${sd} is known. Find the <b>${lower ? 'lower' : 'upper'} bound</b> of the ${c}% confidence interval.`, a, tol: { abs: 0.02, rel: 0 },
+        sol: F(`ME = ${ZSTAR[c]} × ${sd}/√${n} = ${fmt(me)}`) + F(`${xb} ${lower ? '−' : '+'} ${fmt(me)} = ${fmt(a)}`) };
+    },
+    () => {
+      const c = R.pick([90, 95, 99]), sd = R.int(5, 30), E = R.pick([1, 2, 2.5, 3, 4, 5]);
+      const a = Math.ceil(Math.pow(ZSTAR[c] * sd / E, 2));
+      return { q: `σ = ${sd}. What is the smallest sample size giving a ${c}% margin of error of at most <b>${E}</b>?`, a, tol: { abs: 1, rel: 0 },
+        sol: F(`n = (${ZSTAR[c]} × ${sd} / ${E})² = ${fmt(Math.pow(ZSTAR[c] * sd / E, 2), 2)} → round up to ${a}`) };
+    },
+    () => {
+      const n = R.pick([100, 200, 400, 500, 1000, 1500]), ph = R.int(20, 80) / 100, c = R.pick([90, 95, 99]);
+      const a = ZSTAR[c] * Math.sqrt(ph * (1 - ph) / n);
+      return { q: `In a poll of ${n}, ${fmt(ph * 100)}% say yes. What is the <b>margin of error</b> for a ${c}% confidence interval?`, a, tol: { abs: 0.0008, rel: 0.02 },
+        sol: F(`ME = ${ZSTAR[c]} × √(${ph} × ${fmt(1 - ph)} / ${n}) ≈ ${fmt(a)}`) + `<p>That's about ±${fmt(a * 100, 1)} percentage points.</p>` };
+    },
+    mc([
+      { q: 'A 95% CI for mean commute time is (24, 30) minutes. Which interpretation is correct?', c: ['If we repeated the sampling many times, about 95% of intervals built this way would contain the true mean', 'There is a 95% probability the true mean is between 24 and 30', '95% of commuters take between 24 and 30 minutes', '95% of sample means fall between 24 and 30'],
+        why: 'Confidence is a property of the procedure. The true mean is fixed, and the CI describes the mean, not individual commuters.' },
+      { q: 'Holding everything else fixed, moving from 95% to 99% confidence makes the interval…', c: ['Wider', 'Narrower', 'The same width', 'Shift to the right'],
+        why: 'More confidence requires a larger z* (2.576 vs 1.96), so a wider interval.' },
+      { q: 'Which change makes a confidence interval <b>narrower</b>?', c: ['Increasing the sample size', 'Increasing the confidence level', 'A more variable population', 'Decreasing the sample size'],
+        why: 'SE = σ/√n shrinks as n grows.' },
+    ]),
+  ],
+});
+
+/* 13. Hypothesis testing */
+TOPICS.push({
+  id: 'testing', title: 'Hypothesis testing and p-values',
+  lesson: `
+<p>A test asks: if the boring explanation (the <strong>null hypothesis</strong> H₀) were true, how surprising would our data be?</p>
+<ol>
+<li>State H₀ (e.g. μ = 100) and the alternative Hₐ (μ ≠ 100, or μ &gt; 100, or μ &lt; 100).</li>
+<li>Compute a test statistic, e.g. for a mean with known σ: ${'<span style="white-space:nowrap">z = (x̄ − μ₀) / (σ/√n)</span>'}</li>
+<li>Find the <strong>p-value</strong>: the probability, assuming H₀, of a result at least this extreme. One-sided: 1 − Φ(|z|). Two-sided: 2(1 − Φ(|z|)).</li>
+<li>If p ≤ α (commonly 0.05), reject H₀. Otherwise, fail to reject.</li>
+</ol>
+<p><strong>Errors:</strong> a Type I error rejects a true H₀ (probability α). A Type II error fails to reject a false H₀. Power = 1 − P(Type II).</p>
+<div class="ex"><b>Worked example</b>H₀: μ = 50, σ = 10, n = 25, x̄ = 54. z = 4 / 2 = 2. Two-sided p = 2(1 − 0.977) = 0.046 &lt; 0.05: reject H₀.</div>
+<p><strong>What a p-value is not:</strong> the probability H₀ is true, or a measure of how big or important the effect is. A tiny effect with a huge sample can have a tiny p-value.</p>`,
+  gens: [
+    () => {
+      const mu0 = R.int(20, 200), sd = R.int(5, 30), n = R.pick([16, 25, 36, 49, 64, 100]), se = sd / Math.sqrt(n);
+      const z = Math.round((Math.random() * 6 - 3) * 100) / 100 || 1.2, xb = Math.round((mu0 + z * se) * 10) / 10;
+      const zt = (xb - mu0) / se;
+      return { q: `H₀: μ = ${mu0}. σ = ${sd}, n = ${n}, and the sample mean is ${xb}. Compute the <b>z test statistic</b>.`, a: zt, tol: TOL.z,
+        sol: F(`z = (${xb} − ${mu0}) / (${sd}/√${n}) = ${fmt(xb - mu0, 2)} / ${fmt(se)} ≈ ${fmt(zt, 3)}`) };
+    },
+    () => {
+      const z = Math.round((Math.random() * 3.2 + 0.3) * 100) / 100 * R.pick([1, -1]), two = Math.random() < 0.6;
+      const tail = 1 - Phi(Math.abs(z)), a = two ? 2 * tail : tail;
+      const dir = z > 0 ? 'μ &gt; μ₀' : 'μ &lt; μ₀';
+      return { q: `A z-test gives z = ${z}. Find the <b>p-value</b> for a ${two ? 'two-sided test (Hₐ: μ ≠ μ₀)' : `one-sided test (Hₐ: ${dir})`}.`, a, tol: TOL.ztable,
+        sol: `Tail area beyond |z| = ${Math.abs(z)}: 1 − Φ(${Math.abs(z)}) ≈ ${fmt(tail)}.${two ? F(`p = 2 × ${fmt(tail)} ≈ ${fmt(a)}`) : F(`p ≈ ${fmt(a)}`)}` };
+    },
+    () => {
+      const p = R.pick([0.001, 0.003, 0.012, 0.03, 0.04, 0.049, 0.051, 0.07, 0.12, 0.3]), alpha = R.pick([0.01, 0.05, 0.1]);
+      const rej = p <= alpha;
+      return { q: `A test gives p = ${p}. At significance level α = ${alpha}, what do you conclude?`, choices: ['Reject H₀', 'Fail to reject H₀', 'Accept H₀ as proven true'], answer: rej ? 0 : 1,
+        sol: `${p} ${rej ? '≤' : '&gt;'} ${alpha}, so ${rej ? 'reject H₀' : 'fail to reject H₀'}. Note: we never “accept” or “prove” H₀; we just lack strong enough evidence against it.` };
+    },
+    mc([
+      { q: 'A p-value of 0.03 means…', c: ['If H₀ were true, there is a 3% chance of data at least this extreme', 'There is a 3% chance H₀ is true', 'There is a 97% chance Hₐ is true', 'The effect is small'],
+        why: 'A p-value is computed assuming H₀ is true. It is P(data this extreme | H₀), not P(H₀ | data).' },
+      { q: 'A <b>Type I error</b> is…', c: ['Rejecting H₀ when it is actually true', 'Failing to reject H₀ when it is false', 'Using the wrong test', 'Getting a p-value above α'],
+        why: 'Type I = false alarm (reject a true H₀); its probability is α. Type II = missed detection.' },
+      { q: 'A drug trial with 200,000 patients finds a blood-pressure drop of 0.2 mmHg, p &lt; 0.0001. The best summary is…', c: ['Statistically significant but probably not practically important', 'Both statistically and practically significant', 'Not statistically significant', 'The drug definitely works well'],
+        why: 'Huge samples can detect tiny effects. Significance tells you the effect is probably not zero, not that it matters.' },
+      { q: 'Which change increases the <b>power</b> of a test (all else equal)?', c: ['A larger sample size', 'A smaller α', 'A smaller true effect', 'More variable data'],
+        why: 'More data shrinks the standard error, making a real effect easier to detect.' },
+      { q: 'Researchers test 20 unrelated hypotheses at α = 0.05, and all the null hypotheses are true. About how many “significant” results should they expect?', c: ['1', '0', '5', '20'],
+        why: '20 × 0.05 = 1 false positive on average. This is the multiple comparisons problem.' },
+    ]),
+  ],
+});
+
+/* 14. Correlation & regression */
+TOPICS.push({
+  id: 'regression', title: 'Correlation and regression',
+  lesson: `
+<p>The <strong>correlation</strong> r measures the strength and direction of a <em>linear</em> relationship, from −1 to 1. It has no units and is unaffected by rescaling either variable.</p>
+<p>The <strong>least-squares regression line</strong> ŷ = a + bx predicts y from x:</p>
+${F('b = r · (s_y / s_x)        a = ȳ − b·x̄')}
+<p>The slope means: each 1-unit increase in x is associated with a change of b in predicted y. The line always passes through (x̄, ȳ).</p>
+<p>A <strong>residual</strong> is actual minus predicted: y − ŷ. <strong>r²</strong> is the fraction of the variance in y explained by the line.</p>
+<div class="ex"><b>Worked example</b>Study hours vs exam score: r = 0.6, s_x = 2 h, s_y = 10 points, x̄ = 5, ȳ = 70. b = 0.6 × 10/2 = 3 points per hour. a = 70 − 3(5) = 55. A student who studies 8 hours: ŷ = 55 + 24 = 79. r² = 0.36: 36% of score variation is explained by hours.</div>
+<p><strong>Correlation is not causation.</strong> A lurking variable can drive both. Also beware extrapolating far beyond the observed x range.</p>`,
+  gens: [
+    () => {
+      const a = R.int(-20, 60), b = R.pick([0.5, 1.2, 2, 2.5, 3, -1.5, -0.8, 4]), x = R.int(1, 30);
+      return { q: `The regression line is ŷ = ${a} ${b < 0 ? '−' : '+'} ${Math.abs(b)}x. What is the <b>predicted y</b> when x = ${x}?`, a: a + b * x,
+        sol: F(`ŷ = ${a} ${b < 0 ? '−' : '+'} ${Math.abs(b)}(${x}) = ${fmt(a + b * x)}`) };
+    },
+    () => {
+      const r = R.pick([-0.8, -0.6, -0.4, 0.3, 0.5, 0.7, 0.9]), sx = R.int(2, 10), sy = R.int(3, 30);
+      return { q: `r = ${r}, s_x = ${sx}, s_y = ${sy}. What is the <b>slope</b> of the regression line of y on x?`, a: r * sy / sx,
+        sol: F(`b = r · s_y/s_x = ${r} × ${sy}/${sx} = ${fmt(r * sy / sx)}`) };
+    },
+    () => {
+      const r = R.pick([-0.9, -0.7, -0.5, 0.3, 0.6, 0.8, 0.95]);
+      return { q: `The correlation between two variables is r = ${r}. What fraction of the variance in y is explained by the linear relationship with x (<b>r²</b>)?`, a: r * r,
+        sol: F(`r² = (${r})² = ${fmt(r * r)}`) + `<p>About ${fmt(r * r * 100, 1)}% of the variation in y is explained by x.</p>` };
+    },
+    () => {
+      const a = R.int(10, 50), b = R.pick([1.5, 2, 3, 0.5]), x = R.int(2, 20), yhat = a + b * x, y = yhat + R.int(-8, 8);
+      return { q: `The line is ŷ = ${a} + ${b}x. A data point is (x, y) = (${x}, ${y}). What is its <b>residual</b>?`, a: y - yhat,
+        sol: `ŷ = ${a} + ${b}(${x}) = ${fmt(yhat)}.${F(`Residual = y − ŷ = ${y} − ${fmt(yhat)} = ${fmt(y - yhat)}`)}<p>${y - yhat > 0 ? 'Positive: the point lies above the line.' : y - yhat < 0 ? 'Negative: the point lies below the line.' : 'Zero: the point is on the line.'}</p>` };
+    },
+    () => {
+      const r = R.pick([0.4, 0.5, 0.6, 0.8]), sx = R.int(2, 6), sy = R.int(5, 20), xb = R.int(5, 20), yb = R.int(40, 90);
+      const b = r * sy / sx, a = yb - b * xb;
+      return { q: `x̄ = ${xb}, ȳ = ${yb}, r = ${r}, s_x = ${sx}, s_y = ${sy}. What is the <b>intercept</b> a of the regression line?`, a,
+        sol: F(`b = ${r} × ${sy}/${sx} = ${fmt(b)}`) + F(`a = ȳ − b·x̄ = ${yb} − ${fmt(b)}(${xb}) = ${fmt(a)}`) };
+    },
+    mc([
+      { q: 'Across cities, ice-cream sales and drowning deaths are positively correlated. The most likely explanation is…', c: ['A lurking variable (hot weather) drives both', 'Ice cream causes drowning', 'Drowning causes ice-cream sales', 'The correlation must be a calculation error'],
+        why: 'Correlation alone can’t establish causation. Summer heat increases both swimming and ice-cream eating.' },
+      { q: 'If you convert x from inches to centimeters, the correlation r…', c: ['Stays the same', 'Is multiplied by 2.54', 'Is divided by 2.54', 'Becomes 1'],
+        why: 'r is unitless and unchanged by linear rescaling (with positive multipliers) of either variable.' },
+      { q: 'r = 0 means…', c: ['There is no linear relationship (there may still be a curved one)', 'There is no relationship of any kind', 'The variables are independent', 'The slope is undefined'],
+        why: 'r only measures linear association. A perfect U-shaped relationship can have r = 0.' },
+    ]),
+  ],
+});
+
+/* ---------- progress storage ---------- */
+const KEY = 'stats-practice-v1';
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { topics: {}, days: {} }; } catch (e) { return { topics: {}, days: {} }; } }
+function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+let S = load();
+function record(topicId, ok) {
+  const t = S.topics[topicId] || (S.topics[topicId] = { a: 0, c: 0, recent: [] });
+  t.a++; if (ok) t.c++; t.recent.push(ok ? 1 : 0); if (t.recent.length > 10) t.recent.shift();
+  const d = S.days[today()] || (S.days[today()] = { a: 0, c: 0 });
+  d.a++; if (ok) d.c++;
+  save(S);
+}
+function streak() {
+  let n = 0; const d = new Date();
+  if (!S.days[today()]) d.setDate(d.getDate() - 1); // streak still alive if you practiced yesterday
+  for (;;) {
+    const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    if (S.days[k] && S.days[k].a > 0) { n++; d.setDate(d.getDate() - 1); } else break;
+  }
+  return n;
+}
+const recentAcc = t => t && t.recent.length ? sum(t.recent) / t.recent.length : null;
+
+/* ---------- answer parsing ---------- */
+function parseAns(raw) {
+  let s = String(raw).replace(/[\s,$]/g, '').replace(/−/g, '-');
+  if (!s) return NaN;
+  let pct = false;
+  if (s.endsWith('%')) { pct = true; s = s.slice(0, -1); }
+  let v;
+  const num = '[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[-+]?\\d+)?';
+  if (new RegExp(`^${num}/${num}$`, 'i').test(s)) { const [n, d] = s.split('/').map(Number); v = n / d; }
+  else if (new RegExp(`^${num}$`, 'i').test(s)) v = Number(s);
+  else return NaN;
+  return pct ? v / 100 : v;
+}
+function isCorrect(u, a, tol) {
+  tol = tol || TOL.def;
+  return Math.abs(u - a) <= Math.max(tol.abs, (tol.rel || 0) * Math.abs(a)) + 1e-12;
+}
+
+/* ---------- views ---------- */
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function footer() {
+  return `<footer><span>Progress is saved in this browser only.</span><button id="reset">Reset progress</button></footer>`;
+}
+function wireFooter() {
+  const b = document.getElementById('reset'); if (!b) return;
+  b.onclick = () => {
+    if (b.dataset.armed) { S = { topics: {}, days: {} }; save(S); route(); }
+    else { b.dataset.armed = '1'; b.textContent = 'Click again to erase all progress'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Reset progress'; } }, 4000); }
+  };
+}
+
+function home() {
+  const d = S.days[today()] || { a: 0, c: 0 };
+  const totA = sum(Object.values(S.topics).map(t => t.a)), totC = sum(Object.values(S.topics).map(t => t.c));
+  app.innerHTML = `
+    <h1>Probability &amp; Statistics</h1>
+    <p class="sub">A crash course for regular practice. Read a lesson, then work its problems; every problem is freshly generated, so you can come back as often as you like.</p>
+    <div class="stats">
+      <div class="stat"><b>${streak()}</b><span>Day streak</span></div>
+      <div class="stat"><b>${d.c}/${d.a}</b><span>Today</span></div>
+      <div class="stat"><b>${totA ? Math.round(100 * totC / totA) + '%' : '—'}</b><span>All-time accuracy</span></div>
+    </div>
+    <div class="actions" style="margin-bottom:2.2rem">
+      <a class="btn" href="#/daily" style="text-decoration:none">Start daily practice (10 mixed problems)</a>
+    </div>
+    <h3>Lessons</h3>
+    <ol class="topics">
+      ${TOPICS.map((t, i) => {
+        const p = S.topics[t.id], ra = recentAcc(p);
+        return `<li><a href="#/topic/${t.id}"><span class="num">${i + 1}</span><span class="name">${t.title}</span>
+          <span class="acc">${p ? `${p.c}/${p.a} correct<div class="bar"><i style="width:${Math.round((ra || 0) * 100)}%"></i></div>` : 'not started'}</span></a></li>`;
+      }).join('')}
+    </ol>
+    ${footer()}`;
+  wireFooter();
+}
+
+// Renders one problem into `host`; calls onDone(ok) after the first check.
+function renderProblem(host, topic, prob, label, onDone, onNext) {
+  let answered = false;
+  const hasChoices = Array.isArray(prob.choices);
+  host.innerHTML = `
+    <div class="card">
+      <div class="meta"><span>${label}</span><span>${esc(topic.title)}</span></div>
+      <div class="q">${prob.q}</div>
+      ${hasChoices
+        ? `<div class="choices">${prob.choices.map((c, i) => `<button class="choice" data-i="${i}">${c}</button>`).join('')}</div>`
+        : `<form class="answer-row" autocomplete="off"><input inputmode="decimal" placeholder="Your answer" aria-label="Your answer"><button class="btn" type="submit">Check</button></form>
+           <div class="hint">Decimals, fractions (3/8) or percents (37.5%) all work. Round to 3 decimals or 3 significant figures.</div>`}
+      <div class="feedback" aria-live="polite"></div>
+      <div class="sol" hidden></div>
+      <div class="actions">
+        <button class="btn ghost show">Show solution</button>
+        <button class="btn next">Next problem</button>
+      </div>
+    </div>`;
+  const fb = host.querySelector('.feedback'), sol = host.querySelector('.sol');
+  const reveal = () => { sol.innerHTML = `<b>Solution.</b> ${prob.sol}`; sol.hidden = false; };
+  const first = ok => { if (!answered) { answered = true; record(topic.id, ok); onDone && onDone(ok); } };
+  if (hasChoices) {
+    host.querySelectorAll('.choice').forEach(btn => btn.onclick = () => {
+      const i = +btn.dataset.i, ok = i === prob.answer;
+      first(ok);
+      host.querySelectorAll('.choice').forEach(b => { b.disabled = true; if (+b.dataset.i === prob.answer) b.classList.add('right'); });
+      if (!ok) btn.classList.add('wrong');
+      fb.className = 'feedback ' + (ok ? 'good' : 'bad'); fb.textContent = ok ? 'Correct.' : 'Not quite.';
+      reveal();
+    });
+  } else {
+    const input = host.querySelector('input');
+    host.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      const u = parseAns(input.value);
+      if (isNaN(u)) { fb.className = 'feedback bad'; fb.textContent = 'Enter a number, fraction, or percent.'; return; }
+      const ok = isCorrect(u, prob.a, prob.tol);
+      const wasAnswered = answered;
+      first(ok);
+      fb.className = 'feedback ' + (ok ? 'good' : 'bad');
+      fb.textContent = ok ? `Correct. (${fmt(prob.a)})` : wasAnswered ? 'Still not right. Check the solution.' : 'Not quite. Try again, or show the solution. (Only your first try counts.)';
+      if (ok) reveal();
+    };
+    setTimeout(() => input.focus({ preventScroll: true }), 0);
+  }
+  host.querySelector('.show').onclick = () => { first(false); reveal(); };
+  host.querySelector('.next').onclick = onNext;
+}
+
+function topicView(id) {
+  const topic = TOPICS.find(t => t.id === id);
+  if (!topic) return home();
+  const idx = TOPICS.indexOf(topic);
+  const p = S.topics[id];
+  app.innerHTML = `
+    <a class="back" href="#/">← All lessons</a>
+    <h1>${idx + 1}. ${topic.title}</h1>
+    <p class="sub">${p ? `${p.c}/${p.a} correct so far · last 10: ${Math.round(100 * recentAcc(p))}%` : 'Not started yet'}</p>
+    <div class="lesson">${topic.lesson}</div>
+    <h3 id="practice">Practice</h3>
+    <div id="prob"></div>
+    <div class="actions" style="justify-content:space-between">
+      ${idx > 0 ? `<a class="back" href="#/topic/${TOPICS[idx - 1].id}">← ${TOPICS[idx - 1].title}</a>` : '<span></span>'}
+      ${idx < TOPICS.length - 1 ? `<a class="back" href="#/topic/${TOPICS[idx + 1].id}">${TOPICS[idx + 1].title} →</a>` : ''}
+    </div>
+    ${footer()}`;
+  wireFooter();
+  const host = document.getElementById('prob');
+  let n = 0, lastGen = -1;
+  const next = () => {
+    let g; do { g = R.int(0, topic.gens.length - 1); } while (topic.gens.length > 1 && g === lastGen);
+    lastGen = g; n++;
+    renderProblem(host, topic, topic.gens[g](), `Problem ${n}`, null, () => { next(); host.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  };
+  next();
+}
+
+function dailyView() {
+  // Weight topics toward weak and unpracticed ones.
+  const weights = TOPICS.map(t => { const p = S.topics[t.id], ra = recentAcc(p); return p ? 1 + 3 * (1 - ra) + (p.a < 5 ? 1 : 0) : 2; });
+  const pickTopic = () => { let r = Math.random() * sum(weights); for (let i = 0; i < TOPICS.length; i++) { r -= weights[i]; if (r <= 0) return TOPICS[i]; } return TOPICS[TOPICS.length - 1]; };
+  const set = []; const used = {};
+  while (set.length < 10) { const t = pickTopic(); if ((used[t.id] || 0) >= 2) continue; used[t.id] = (used[t.id] || 0) + 1; set.push(t); }
+  const results = [];
+  app.innerHTML = `<a class="back" href="#/">← Home</a><h1>Daily practice</h1><p class="sub">Ten problems, weighted toward the topics you're weakest on.</p><div id="prob"></div>${footer()}`;
+  wireFooter();
+  const host = document.getElementById('prob');
+  let i = 0;
+  const show = () => {
+    if (i >= set.length) return summary();
+    const t = set[i];
+    renderProblem(host, t, R.pick(t.gens)(), `Question ${i + 1} of 10`, ok => { results[i] = { t, ok }; }, () => {
+      if (!results[i]) results[i] = { t, ok: false, skipped: true };
+      i++; show(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    const nb = host.querySelector('.next'); if (i === set.length - 1) nb.textContent = 'Finish';
+  };
+  const summary = () => {
+    const c = results.filter(r => r.ok).length;
+    host.innerHTML = `<h2>${c} / 10 correct</h2>
+      <ul class="summary-list">${results.map((r, k) => `<li><span>${k + 1}. <a href="#/topic/${r.t.id}">${r.t.title}</a></span><span style="color:var(--${r.ok ? 'good' : 'bad'})">${r.ok ? '✓' : r.skipped ? 'skipped' : '✗'}</span></li>`).join('')}</ul>
+      <p>Streak: ${streak()} day${streak() === 1 ? '' : 's'}.</p>
+      <div class="actions"><a class="btn" href="#/" style="text-decoration:none">Done</a><button class="btn ghost" id="again">Another set</button></div>`;
+    document.getElementById('again').onclick = dailyView;
+  };
+  show();
+}
+
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  if (h.startsWith('topic/')) topicView(h.slice(6));
+  else if (h === 'daily') dailyView();
+  else home();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+// Exposed for automated self-tests.
+window.__statsCourse = { TOPICS, parseAns, isCorrect, Phi };
+})();
+</script>
+</body>
+</html>

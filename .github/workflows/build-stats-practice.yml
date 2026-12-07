@@ -1,0 +1,43 @@
+# Encrypts _stats-src/course.html into stats-practice/index.html using the
+# STATS_PASSWORD repository secret, then commits the encrypted page.
+# Runs when the course source changes, or manually from the Actions tab
+# (use "Run workflow" after setting or changing the secret).
+name: Build stats practice page
+
+on:
+  push:
+    branches: [main]
+    paths: ['_stats-src/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: build-stats-practice
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Encrypt page
+        env:
+          STATS_PASSWORD: ${{ secrets.STATS_PASSWORD }}
+        run: |
+          if [ -z "$STATS_PASSWORD" ]; then
+            echo "::warning::The STATS_PASSWORD secret is not set, so the page was not built."
+            exit 0
+          fi
+          node _stats-src/build.mjs
+      - name: Commit encrypted page
+        run: |
+          [ -f stats-practice/index.html ] || exit 0
+          git add stats-practice/index.html
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild encrypted stats practice page"
+          git push
