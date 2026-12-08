@@ -1,0 +1,16 @@
+{
+  "name": "Probability & Statistics Practice",
+  "short_name": "Stats",
+  "description": "Private practice: lessons and randomized problems.",
+  "id": "/stats-practice/",
+  "start_url": "/stats-practice/",
+  "scope": "/stats-practice/",
+  "display": "standalone",
+  "background_color": "#132821",
+  "theme_color": "#132821",
+  "icons": [
+    { "src": "/stats-practice/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/stats-practice/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/stats-practice/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
