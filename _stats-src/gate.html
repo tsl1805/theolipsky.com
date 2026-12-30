@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#132821">
+<link rel="manifest" href="/stats-practice/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/stats-practice/icon-192.png">
+<link rel="apple-touch-icon" href="/stats-practice/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stats">
 <title>Private</title>
 <style>
   :root { --bg: #132821; --panel: #1a342b; --text: #f1ede2; --muted: #9db8ab; --accent: #d6a75a; --bad: #e38b7a; }
@@ -37,11 +45,17 @@
   var subtle = window.crypto && window.crypto.subtle;
   var msg = document.getElementById('msg'), btn = document.getElementById('go');
 
-  function show(html) { document.open(); document.write(html); document.close(); }
+  function show(html) {
+    // Replace the page only after it has fully loaded; writing earlier would append instead.
+    var go = function () { document.open(); document.write(html); document.close(); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  }
   function decrypt(key) {
     return subtle.decrypt({ name: 'AES-GCM', iv: dec(P.iv) }, key, dec(P.ct)).then(function (buf) { return new TextDecoder().decode(buf); });
   }
   function importRaw(raw) { return subtle.importKey('raw', raw, { name: 'AES-GCM' }, true, ['decrypt']); }
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/stats-practice/sw.js').catch(function () {});
 
   if (!subtle) { msg.textContent = 'This browser cannot decrypt the page (needs HTTPS and a modern browser).'; btn.disabled = true; return; }
 
